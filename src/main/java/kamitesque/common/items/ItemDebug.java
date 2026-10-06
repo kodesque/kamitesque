@@ -8,6 +8,8 @@ import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagByte;
 import net.minecraft.util.NonNullList;
+import net.minecraftforge.fml.relauncher.Side;
+import net.minecraftforge.fml.relauncher.SideOnly;
 import org.jetbrains.annotations.NotNull;
 
 public class ItemDebug extends ItemKTBase {
@@ -16,6 +18,7 @@ public class ItemDebug extends ItemKTBase {
         super(name, variants);
     }
 
+    @SideOnly(Side.CLIENT)
     public void getSubItems(CreativeTabs tab, @NotNull NonNullList<ItemStack> items) {
 
         String tabName = null;

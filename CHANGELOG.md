@@ -1,4 +1,15 @@
 # Kamitesque Changelog
+## 0.1.5
+
+---
+### Fixed:
+- (Crash) interaction with a portal rift/unstable phial in the dimension it leads to
+- (Startup crash) CraftTweaker trying to get mod's creative tab data on server
+- Unstable Phial requiring click on block
+
+### Changed:
+- Ingame description
+
 ## 0.1.4
 
 ---

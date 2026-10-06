@@ -62,8 +62,10 @@ dependencies {
 
     implementation('curse.maven:thaumic-augmentation-319441:6047659')
 
+    runtimeOnly('curse.maven:crafttweaker-239197:8051578')
+
     // REBORN =>
-    implementation('curse.maven:kami-reborn-1549296:8425728')
+//    implementation('curse.maven:kami-reborn-1549296:8425728')
 
     implementation('curse.maven:thaumicapi-1533287:8304846')
 
@@ -74,7 +76,7 @@ dependencies {
 //    implementation('curse.maven:thaumic-tinkerer-reborn-1549287:8377758')
 
     //TTU =>
-//    implementation('curse.maven:thaumic-tinkerer-unofficial-965811:7162391')
+    implementation('curse.maven:thaumic-tinkerer-unofficial-965811:7162391')
 
 //    implementation('curse.maven:thaumic-bases-unofficial-293406:7582987')
 //    implementation ':ThaumicForever-7.1.6:0'

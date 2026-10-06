@@ -127,11 +127,16 @@ public class EntityPortalRift extends EntityFluxRift {
         if (entityIn instanceof EntityPlayer) {
             EntityPlayer player = entityIn;
 
+            if (this.dimensionId == entityIn.dimension) {
+                player.changeDimension(0, new TeleporterGateless((WorldServer) entityIn.world));
+                return;
+            }
+
             if (this.dimensionId != 0) {
-                if (this.dimensionId == -1) {
-                    player.changeDimension(this.dimensionId, new TeleporterGateless((WorldServer) entityIn.world));
-                } else {
+                if (this.dimensionId == 1) {
                     player.changeDimension(this.dimensionId);
+                } else {
+                    player.changeDimension(this.dimensionId, new TeleporterGateless((WorldServer) entityIn.world));
                 }
             }
         }

@@ -28,13 +28,6 @@ public class TeleporterGateless extends Teleporter {
 
     public void placeInPortal(Entity entityIn, float rotationYaw)
     {
-        if (this.world.provider.getDimensionType().getId() != 1) {
-            if (!this.placeInExistingPortal(entityIn, rotationYaw))
-            {
-                this.makePortal(entityIn);
-                this.placeInExistingPortal(entityIn, rotationYaw);
-            }
-        } else {
             int x = MathHelper.floor(entityIn.posX);
             int y = MathHelper.floor(entityIn.posY) - 1;
             int z = MathHelper.floor(entityIn.posZ);
@@ -43,7 +36,6 @@ public class TeleporterGateless extends Teleporter {
             entityIn.motionX = 0.0D;
             entityIn.motionY = 0.0D;
             entityIn.motionZ = 0.0D;
-        }
     }
 
     public boolean placeInExistingPortal(Entity entityIn, float rotationYaw)

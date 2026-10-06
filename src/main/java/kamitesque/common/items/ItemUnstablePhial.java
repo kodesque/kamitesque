@@ -7,6 +7,7 @@ import kamitesque.root.Main;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.SoundEvents;
 import net.minecraft.item.ItemStack;
+import net.minecraft.util.ActionResult;
 import net.minecraft.util.EnumActionResult;
 import net.minecraft.util.EnumFacing;
 import net.minecraft.util.EnumHand;
@@ -22,9 +23,10 @@ public class ItemUnstablePhial extends ItemKTBase {
         super(name, variants);
     }
 
-    public @NotNull EnumActionResult onItemUse(EntityPlayer player, @NotNull World world, @NotNull BlockPos pos, @NotNull EnumHand hand, @NotNull EnumFacing facing, float hitX, float hitY, float hitZ) {
-        ItemStack stack = player.getHeldItemMainhand();
-        if (stack.getMetadata() == 0 || world.isRemote) return EnumActionResult.FAIL;
+    public ActionResult<ItemStack> onItemRightClick(World worldIn, EntityPlayer playerIn, EnumHand handIn)
+    {
+        ItemStack stack = playerIn.getHeldItemMainhand();
+        if (stack.getMetadata() == 0 || worldIn.isRemote) return new ActionResult<>(EnumActionResult.FAIL, playerIn.getHeldItem(handIn));
 
         int meta = stack.getMetadata();
         int dimension = 0;
@@ -32,34 +34,42 @@ public class ItemUnstablePhial extends ItemKTBase {
         switch (meta) {
             case 1: {
                 dimension = -1;
-                player.changeDimension(dimension, new TeleporterGateless((WorldServer) player.world));
                 break;
             }
             case 2: {
                 dimension = 1;
-                player.changeDimension(dimension);
                 break;
             }
             default: {
-                return EnumActionResult.FAIL;
+                return new ActionResult<>(EnumActionResult.FAIL, playerIn.getHeldItem(handIn));
             }
         }
 
-        player.playSound(
+        if (dimension == playerIn.dimension) {
+            dimension = 0;
+        }
+
+        if (dimension == 1) {
+            playerIn.changeDimension(dimension);
+        } else {
+            playerIn.changeDimension(dimension, new TeleporterGateless((WorldServer) playerIn.world));
+        }
+
+        playerIn.playSound(
                 SoundEvents.BLOCK_GLASS_BREAK,
                 1.0F,
                 1.0F);
 
-        player.playSound(
+        playerIn.playSound(
                 SoundEvents.BLOCK_PORTAL_TRAVEL,
                 1.0F,
                 1.0F);
 
-        if (!player.isCreative()) {
-            player.getHeldItemMainhand().shrink(1);
+        if (!playerIn.isCreative()) {
+            playerIn.getHeldItemMainhand().shrink(1);
         }
 
-        return EnumActionResult.SUCCESS;
+        return new ActionResult<>(EnumActionResult.SUCCESS, playerIn.getHeldItem(handIn));
     }
 
     public @NotNull String getItemStackDisplayName(ItemStack stack) {

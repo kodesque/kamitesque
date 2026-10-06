@@ -19,6 +19,8 @@ import thaumcraft.api.items.IWarpingGear;
 import thaumcraft.common.config.ConfigItems;
 import thaumcraft.common.items.IThaumcraftItems;
 
+import java.util.Arrays;
+
 public class ItemIchoriumHoe extends ItemHoe implements IWarpingGear, IThaumcraftItems {
 
     protected String BASE_NAME;
@@ -26,7 +28,9 @@ public class ItemIchoriumHoe extends ItemHoe implements IWarpingGear, IThaumcraf
     protected int[] VARIANTS_META;
 
     public ItemIchoriumHoe(String name, String... variants) {
-        super(Main.isRebornLoaded() ? ToolMaterial.valueOf("ICHORIUM") : ToolMaterial.valueOf("ICHOR"));
+        super(ToolMaterial.DIAMOND);
+
+        this.toolMaterial = getMaterial();
 
         this.setRegistryName(Main.MODID, name);
         this.setTranslationKey(Main.MODID + "." + name);
@@ -50,6 +54,23 @@ public class ItemIchoriumHoe extends ItemHoe implements IWarpingGear, IThaumcraf
 
         KTItems.ITEMS.add(this);
     }
+
+    public ToolMaterial getMaterial() {
+        ToolMaterial mat = ToolMaterial.DIAMOND;
+
+        for (ToolMaterial mat1 : ToolMaterial.values()) {
+            if (mat1.name().equals("ICHORIUM") && Main.isRebornLoaded()) {
+                mat = ToolMaterial.valueOf("ICHORIUM");
+                break;
+            }
+            if (mat1.name().equals("ICHOR") && Main.isUnofficialLoaded()) {
+                mat = ToolMaterial.valueOf("ICHOR");
+                break;
+            }
+        }
+
+        return mat;
+    };
 
     public String getUnlocalizedName(ItemStack itemStack) {
         if (this.hasSubtypes && itemStack.getMetadata() < this.VARIANTS.length && this.VARIANTS[itemStack.getMetadata()] != this.BASE_NAME)
