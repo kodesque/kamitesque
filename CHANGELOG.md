@@ -1,4 +1,11 @@
 # Kamitesque Changelog
+
+## 0.1.6-hotfix
+
+---
+### Fixed:
+- (Hopefully) StackOverflow crash upon getting the unlocalized name of an item
+
 ## 0.1.5
 
 ---

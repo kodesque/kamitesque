@@ -39,12 +39,6 @@ public class ItemKTBase extends Item implements IThaumcraftItems {
 
     }
 
-    public String getUnlocalizedName(ItemStack itemStack) {
-        if (this.hasSubtypes && itemStack.getMetadata() < this.VARIANTS.length && this.VARIANTS[itemStack.getMetadata()] != this.BASE_NAME)
-            return String.format(super.getUnlocalizedNameInefficiently(itemStack) + ".%s", this.VARIANTS[itemStack.getMetadata()]);
-        return super.getUnlocalizedNameInefficiently(itemStack);
-    }
-
     @Override
     public Item getItem() {
         return this;
